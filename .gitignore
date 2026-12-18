@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+frontend/node_modules/
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# Environment & Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+*.pfx
+secrets.*
+
+# Python / ML Research
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+ml-research/datasets/raw/
+ml-research/datasets/bp/ptt_ppg/
+ml-research/datasets/glucose/aqueous_nir/
+ml-research/datasets/cholesterol/raman_lipids/
+ml-research/models/*.pkl
+ml-research/models/*.onnx
+ml-research/models/*.pt
+
+# OS & Logs
+.DS_Store
+*.log
+npm-debug.log*
+

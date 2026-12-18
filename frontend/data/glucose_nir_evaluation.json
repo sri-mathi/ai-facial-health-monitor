@@ -1,0 +1,427 @@
+{
+  "dataset": "DataverseNO Aqueous Glucose NIR Spectroscopy (doi:10.18710/NSHFAK)",
+  "modality": "NIR Absorption Spectroscopy (XDS Rapid Content Analyzer) \u2014 NOT RGB webcam",
+  "total_samples": 120,
+  "train_samples": 87,
+  "test_samples": 33,
+  "unit": "mg/dL (converted from mM * 18.0182)",
+  "models": {
+    "plsr": {
+      "mae_mg_dl": 110.97,
+      "rmse_mg_dl": 166.93,
+      "r2": 0.657,
+      "pred_vs_actual": [
+        {
+          "actual": 0.0,
+          "predicted": 222.8
+        },
+        {
+          "actual": 0.0,
+          "predicted": 207.8
+        },
+        {
+          "actual": 0.0,
+          "predicted": 77.7
+        },
+        {
+          "actual": 469.9,
+          "predicted": 489.6
+        },
+        {
+          "actual": 469.9,
+          "predicted": 414.2
+        },
+        {
+          "actual": 469.9,
+          "predicted": 479.5
+        },
+        {
+          "actual": 288.3,
+          "predicted": 394.6
+        },
+        {
+          "actual": 288.3,
+          "predicted": 425.6
+        },
+        {
+          "actual": 288.3,
+          "predicted": 431.2
+        },
+        {
+          "actual": 446.7,
+          "predicted": 465.2
+        },
+        {
+          "actual": 446.7,
+          "predicted": 394.0
+        },
+        {
+          "actual": 446.7,
+          "predicted": 364.1
+        },
+        {
+          "actual": 0.0,
+          "predicted": 32.5
+        },
+        {
+          "actual": 0.0,
+          "predicted": 102.2
+        },
+        {
+          "actual": 0.0,
+          "predicted": 54.4
+        },
+        {
+          "actual": 900.9,
+          "predicted": 404.5
+        },
+        {
+          "actual": 900.9,
+          "predicted": 493.9
+        },
+        {
+          "actual": 900.9,
+          "predicted": 403.8
+        },
+        {
+          "actual": 0.0,
+          "predicted": 74.3
+        },
+        {
+          "actual": 0.0,
+          "predicted": 6.6
+        },
+        {
+          "actual": 0.0,
+          "predicted": 7.7
+        },
+        {
+          "actual": 373.0,
+          "predicted": 423.1
+        },
+        {
+          "actual": 373.0,
+          "predicted": 361.1
+        },
+        {
+          "actual": 373.0,
+          "predicted": 485.3
+        },
+        {
+          "actual": 474.2,
+          "predicted": 521.2
+        },
+        {
+          "actual": 474.2,
+          "predicted": 380.7
+        },
+        {
+          "actual": 474.2,
+          "predicted": 438.4
+        },
+        {
+          "actual": 0.0,
+          "predicted": 12.7
+        },
+        {
+          "actual": 0.0,
+          "predicted": 90.9
+        },
+        {
+          "actual": 0.0,
+          "predicted": 109.0
+        },
+        {
+          "actual": 601.6,
+          "predicted": 728.3
+        },
+        {
+          "actual": 601.6,
+          "predicted": 699.1
+        },
+        {
+          "actual": 601.6,
+          "predicted": 664.3
+        }
+      ]
+    },
+    "svr_rbf": {
+      "mae_mg_dl": 192.45,
+      "rmse_mg_dl": 250.91,
+      "r2": 0.224,
+      "pred_vs_actual": [
+        {
+          "actual": 0.0,
+          "predicted": 362.1
+        },
+        {
+          "actual": 0.0,
+          "predicted": 148.4
+        },
+        {
+          "actual": 0.0,
+          "predicted": 102.0
+        },
+        {
+          "actual": 469.9,
+          "predicted": 405.9
+        },
+        {
+          "actual": 469.9,
+          "predicted": 252.8
+        },
+        {
+          "actual": 469.9,
+          "predicted": 201.3
+        },
+        {
+          "actual": 288.3,
+          "predicted": 379.2
+        },
+        {
+          "actual": 288.3,
+          "predicted": 197.3
+        },
+        {
+          "actual": 288.3,
+          "predicted": 82.4
+        },
+        {
+          "actual": 446.7,
+          "predicted": 430.7
+        },
+        {
+          "actual": 446.7,
+          "predicted": 245.6
+        },
+        {
+          "actual": 446.7,
+          "predicted": 199.6
+        },
+        {
+          "actual": 0.0,
+          "predicted": 99.3
+        },
+        {
+          "actual": 0.0,
+          "predicted": 70.0
+        },
+        {
+          "actual": 0.0,
+          "predicted": 78.8
+        },
+        {
+          "actual": 900.9,
+          "predicted": 335.3
+        },
+        {
+          "actual": 900.9,
+          "predicted": 253.1
+        },
+        {
+          "actual": 900.9,
+          "predicted": 240.9
+        },
+        {
+          "actual": 0.0,
+          "predicted": 102.1
+        },
+        {
+          "actual": 0.0,
+          "predicted": 62.1
+        },
+        {
+          "actual": 0.0,
+          "predicted": 49.8
+        },
+        {
+          "actual": 373.0,
+          "predicted": 439.7
+        },
+        {
+          "actual": 373.0,
+          "predicted": 264.7
+        },
+        {
+          "actual": 373.0,
+          "predicted": 188.1
+        },
+        {
+          "actual": 474.2,
+          "predicted": 428.8
+        },
+        {
+          "actual": 474.2,
+          "predicted": 267.9
+        },
+        {
+          "actual": 474.2,
+          "predicted": 191.2
+        },
+        {
+          "actual": 0.0,
+          "predicted": 158.7
+        },
+        {
+          "actual": 0.0,
+          "predicted": 120.3
+        },
+        {
+          "actual": 0.0,
+          "predicted": 100.5
+        },
+        {
+          "actual": 601.6,
+          "predicted": 441.6
+        },
+        {
+          "actual": 601.6,
+          "predicted": 372.5
+        },
+        {
+          "actual": 601.6,
+          "predicted": 263.9
+        }
+      ]
+    },
+    "random_forest": {
+      "mae_mg_dl": 223.84,
+      "rmse_mg_dl": 276.25,
+      "r2": 0.059,
+      "pred_vs_actual": [
+        {
+          "actual": 0.0,
+          "predicted": 271.2
+        },
+        {
+          "actual": 0.0,
+          "predicted": 270.5
+        },
+        {
+          "actual": 0.0,
+          "predicted": 296.6
+        },
+        {
+          "actual": 469.9,
+          "predicted": 222.5
+        },
+        {
+          "actual": 469.9,
+          "predicted": 401.8
+        },
+        {
+          "actual": 469.9,
+          "predicted": 429.7
+        },
+        {
+          "actual": 288.3,
+          "predicted": 382.7
+        },
+        {
+          "actual": 288.3,
+          "predicted": 241.5
+        },
+        {
+          "actual": 288.3,
+          "predicted": 230.3
+        },
+        {
+          "actual": 446.7,
+          "predicted": 316.2
+        },
+        {
+          "actual": 446.7,
+          "predicted": 193.5
+        },
+        {
+          "actual": 446.7,
+          "predicted": 265.7
+        },
+        {
+          "actual": 0.0,
+          "predicted": 154.2
+        },
+        {
+          "actual": 0.0,
+          "predicted": 280.6
+        },
+        {
+          "actual": 0.0,
+          "predicted": 178.1
+        },
+        {
+          "actual": 900.9,
+          "predicted": 338.2
+        },
+        {
+          "actual": 900.9,
+          "predicted": 223.2
+        },
+        {
+          "actual": 900.9,
+          "predicted": 222.4
+        },
+        {
+          "actual": 0.0,
+          "predicted": 234.6
+        },
+        {
+          "actual": 0.0,
+          "predicted": 213.9
+        },
+        {
+          "actual": 0.0,
+          "predicted": 285.2
+        },
+        {
+          "actual": 373.0,
+          "predicted": 255.0
+        },
+        {
+          "actual": 373.0,
+          "predicted": 278.6
+        },
+        {
+          "actual": 373.0,
+          "predicted": 327.6
+        },
+        {
+          "actual": 474.2,
+          "predicted": 433.4
+        },
+        {
+          "actual": 474.2,
+          "predicted": 349.4
+        },
+        {
+          "actual": 474.2,
+          "predicted": 354.7
+        },
+        {
+          "actual": 0.0,
+          "predicted": 208.4
+        },
+        {
+          "actual": 0.0,
+          "predicted": 308.4
+        },
+        {
+          "actual": 0.0,
+          "predicted": 299.8
+        },
+        {
+          "actual": 601.6,
+          "predicted": 457.1
+        },
+        {
+          "actual": 601.6,
+          "predicted": 194.5
+        },
+        {
+          "actual": 601.6,
+          "predicted": 349.5
+        }
+      ]
+    }
+  }
+}

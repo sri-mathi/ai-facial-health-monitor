@@ -1,0 +1,96 @@
+{
+  "checked_at": "2026-12-17",
+  "datasets": [
+    {
+      "id": "bp4d_plus",
+      "parameter": "blood_pressure",
+      "name": "BP4D+",
+      "url": "https://cove.thecvf.com/datasets/523",
+      "http_status": 200,
+      "access": "Restricted (institutional EULA / data use agreement)",
+      "modality": "Multimodal facial video + physiological signals (HR, BP, respiration, EDA)",
+      "local_status": "not_downloaded"
+    },
+    {
+      "id": "vital_videos",
+      "parameter": "blood_pressure",
+      "name": "VitalVideos",
+      "url": "https://vitalvideos.org/",
+      "http_status": 200,
+      "access": "Restricted (academic or commercial access approval)",
+      "modality": "Facial videos + synchronized PPG, HR, SpO2, BP (Europe-1: 850 participants)",
+      "local_status": "not_downloaded"
+    },
+    {
+      "id": "clbp_400",
+      "parameter": "blood_pressure",
+      "name": "CLBP-400",
+      "url": "https://www.clbp300.org/",
+      "http_status": 200,
+      "access": "Sample public; full 400-participant access restricted",
+      "modality": "Facial videos + clinical SBP, DBP, HR, lighting metadata",
+      "local_status": "not_downloaded"
+    },
+    {
+      "id": "vipl_hr",
+      "parameter": "heart_rate",
+      "name": "VIPL-HR",
+      "url": "https://vipl.ict.ac.cn/en/resources/databases/202007/t20200714_32718.html",
+      "http_status": 200,
+      "access": "Restricted (faculty-signed Database Release Agreement)",
+      "modality": "Facial VIS/NIR videos + HR/SpO2 (primarily HR, not a BP dataset)",
+      "local_status": "not_downloaded"
+    },
+    {
+      "id": "glucose_screening_mendeley",
+      "parameter": "blood_glucose",
+      "name": "Glucose Screening (660nm/940nm NIR + Wearable)",
+      "url": "https://data.mendeley.com/datasets/w24ycgvcby/4",
+      "http_status": 500,
+      "access": "Public repository (returned HTTP 500 during automated check)",
+      "modality": "NIR 660nm/940nm + wearable features + diabetes labels (contains measured + synthetic records)",
+      "local_status": "not_downloaded"
+    },
+    {
+      "id": "aqueous_glucose_nir",
+      "parameter": "blood_glucose",
+      "name": "Aqueous Glucose NIR Spectroscopy",
+      "url": "https://dataverse.no/dataset.xhtml?persistentId=doi:10.18710/NSHFAK",
+      "http_status": 200,
+      "access": "Public (DataverseNO)",
+      "modality": "NIR spectroscopy + aqueous glucose + interferents (not facial RGB)",
+      "local_status": "not_downloaded"
+    },
+    {
+      "id": "raman_glucose_mendeley",
+      "parameter": "blood_glucose",
+      "name": "Raman Glucose Spectroscopy",
+      "url": "https://data.mendeley.com/datasets/yk75sxk6p5/1",
+      "http_status": 200,
+      "access": "Public (Mendeley Data)",
+      "modality": "Raman scattering spectra + glucose concentrations (not facial RGB)",
+      "local_status": "not_downloaded"
+    },
+    {
+      "id": "raman_lipids_uj",
+      "parameter": "cholesterol",
+      "name": "Raman Spectroscopy of Lipids",
+      "url": "https://uj.rodbuk.pl/dataset.xhtml?persistentId=doi:10.57903/UJ/VQDUMD",
+      "http_status": 200,
+      "access": "Public (RODBUK)",
+      "modality": "Raman lipid spectra (not human serum LDL/HDL or facial video)",
+      "local_status": "not_downloaded"
+    },
+    {
+      "id": "raman_ir_lipids_ifj",
+      "parameter": "cholesterol",
+      "name": "Raman and IR Spectra of Selected Lipids",
+      "url": "https://ifj.rodbuk.pl/dataset.xhtml?persistentId=doi:10.48733/IFJPAN/5TCWBK",
+      "http_status": "000ERR",
+      "access": "Public (RODBUK; connection timed out during automated check)",
+      "modality": "Raman/IR lipid spectra (not facial-video-to-cholesterol)",
+      "local_status": "not_downloaded"
+    }
+  ]
+}
+
