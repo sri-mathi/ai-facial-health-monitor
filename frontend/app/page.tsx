@@ -75,7 +75,7 @@ export default function LandingPage() {
               href="/dashboard"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/25 hover:from-cyan-400 hover:to-blue-500 transition-all"
             >
-              Open Research Dashboard
+              Start Facial Scan
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
