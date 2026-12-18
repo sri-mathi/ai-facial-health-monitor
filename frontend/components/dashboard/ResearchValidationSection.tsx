@@ -1,6 +1,7 @@
 import { CheckCircle2, Clock, AlertTriangle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import validationSummary from "@/data/validation_summary.json";
 
 const MODULE_STATUSES = [
   {
@@ -39,15 +40,61 @@ const MILESTONES = [
 export function ResearchValidationSection() {
   return (
     <section className="space-y-4 pt-2">
-      <div>
-        <h2 className="text-lg font-semibold text-white">
-          Research Validation Status & Roadmap
-        </h2>
-        <p className="text-xs text-slate-400">
-          Transparent module implementation status and clinical validation
-          milestones (no fabricated completion percentages).
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 className="text-lg font-semibold text-white">
+            Research Validation Status & Roadmap
+          </h2>
+          <p className="text-xs text-slate-400">
+            Last evaluation:{" "}
+            <span className="font-mono text-slate-300">
+              {validationSummary.generated_at.slice(0, 10)}
+            </span>{" "}
+            • Current status: <strong>Pending Independent Clinical Validation</strong>
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Badge variant="research">Future Research Target: 85–95%</Badge>
+          <Badge variant="unavailable">Target Only — Not Achieved</Badge>
+        </div>
       </div>
+
+      {/* Consolidated Evaluation Metrics from research/reports/validation_summary.json */}
+      <Card className="border-slate-800/90">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm text-white">
+            Measured Pre-Deployment Dataset Benchmarks
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="overflow-x-auto">
+          <table className="w-full text-left text-xs text-slate-300">
+            <thead>
+              <tr className="border-b border-slate-800 text-slate-400">
+                <th className="py-2 pr-3">Module</th>
+                <th className="py-2 pr-3">Dataset</th>
+                <th className="py-2 pr-3">Participants</th>
+                <th className="py-2 pr-3">Recordings / Samples</th>
+                <th className="py-2 pr-3">MAE</th>
+                <th className="py-2 pr-3">RMSE</th>
+                <th className="py-2">Validation Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/70">
+              {validationSummary.modules.map((m) => (
+                <tr key={m.module}>
+                  <td className="py-2 pr-3 font-medium text-white">{m.module}</td>
+                  <td className="py-2 pr-3 text-slate-400">{m.dataset ?? "None"}</td>
+                  <td className="py-2 pr-3 font-mono">{m.participants}</td>
+                  <td className="py-2 pr-3 font-mono">{m.recordings}</td>
+                  <td className="py-2 pr-3 font-mono">{m.mae ?? "N/A"}</td>
+                  <td className="py-2 pr-3 font-mono">{m.rmse ?? "N/A"}</td>
+                  <td className="py-2 text-slate-300">{m.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <Card className="lg:col-span-6 border-slate-800/90">

@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-18T07:45:41.955613+00:00",
+  "future_research_target": "85-95% (Target Only \u2014 Not Achieved)",
+  "dataset_validation": {
+    "ubfc_rppg": {
+      "present": false,
+      "recordings_found": 0,
+      "valid_with_ground_truth": 0,
+      "missing_ground_truth": 0,
+      "status": "missing_or_manual_download"
+    },
+    "pure": {
+      "present": false,
+      "recordings_found": 0,
+      "status": "missing_or_manual_request"
+    },
+    "aqueous_nir_glucose": {
+      "present": true,
+      "has_readme": true,
+      "has_calibration_data": true,
+      "has_validation_data": true,
+      "status": "valid"
+    }
+  },
+  "modules": [
+    {
+      "module": "Heart Rate",
+      "dataset": "UBFC-rPPG / PURE (manual placement)",
+      "participants": 0,
+      "recordings": 0,
+      "mae": null,
+      "rmse": null,
+      "status": "Manual dataset download required for UBFC-rPPG / PURE offline benchmark"
+    },
+    {
+      "module": "Blood Pressure",
+      "dataset": "None (paired facial-BP EULA required)",
+      "participants": 0,
+      "recordings": 0,
+      "mae": null,
+      "rmse": null,
+      "status": "Pending independent BP reference validation."
+    },
+    {
+      "module": "Blood Glucose (Aqueous NIR)",
+      "dataset": "DataverseNO Aqueous Glucose NIR Spectroscopy (doi:10.18710/NSHFAK)",
+      "participants": 0,
+      "recordings": 114,
+      "mae": 49.024,
+      "rmse": 112.141,
+      "status": "Experimental \u2013 Clinical blood glucose validation pending."
+    },
+    {
+      "module": "Cholesterol",
+      "dataset": "None (lab lipid dataset unavailable)",
+      "participants": 0,
+      "recordings": 0,
+      "mae": null,
+      "rmse": null,
+      "status": "Pending suitable reference dataset and independent laboratory validation."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+module,dataset,participants,recordings,mae,rmse,status
+Heart Rate,UBFC-rPPG / PURE (manual placement),0,0,,,Manual dataset download required for UBFC-rPPG / PURE offline benchmark
+Blood Pressure,None (paired facial-BP EULA required),0,0,,,Pending independent BP reference validation.
+Blood Glucose (Aqueous NIR),DataverseNO Aqueous Glucose NIR Spectroscopy (doi:10.18710/NSHFAK),0,114,49.024,112.141,Experimental – Clinical blood glucose validation pending.
+Cholesterol,None (lab lipid dataset unavailable),0,0,,,Pending suitable reference dataset and independent laboratory validation.

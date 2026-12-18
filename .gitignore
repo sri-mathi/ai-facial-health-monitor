@@ -30,6 +30,8 @@ ml-research/datasets/raw/
 ml-research/datasets/bp/ptt_ppg/
 ml-research/datasets/glucose/aqueous_nir/
 ml-research/datasets/cholesterol/raman_lipids/
+research/datasets/
+research/rPPG-Toolbox/
 ml-research/models/*.pkl
 ml-research/models/*.onnx
 ml-research/models/*.pt

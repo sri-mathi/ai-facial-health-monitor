@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="340" style="background:#040814;font-family:sans-serif">
+  <text x="260.0" y="24" fill="#f8fafc" font-size="13" text-anchor="middle" font-weight="bold">Aqueous Glucose NIR (PLSR • Calibration->Validation)</text>
+  <line x1="50" y1="290" x2="470" y2="290" stroke="#475569" />
+  <line x1="50" y1="50" x2="50" y2="290" stroke="#475569" />
+  <line x1="50.0" y1="290.0" x2="470.0" y2="50.0" stroke="#fbbf24" stroke-dasharray="4 4" />
+  <circle cx="267.0" cy="168.2" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="267.0" cy="175.6" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="267.0" cy="175.5" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="64.0" cy="278.2" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="64.0" cy="290.0" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="64.0" cy="272.6" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="254.3" cy="177.6" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="254.3" cy="173.7" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="254.3" cy="179.6" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="275.8" cy="163.0" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="275.8" cy="168.6" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="275.8" cy="177.5" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="154.3" cy="230.6" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="154.3" cy="233.1" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="154.3" cy="234.3" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="160.1" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="148.2" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="153.6" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="174.8" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="171.2" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="166.4" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="193.9" cy="194.0" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="193.9" cy="213.0" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="193.9" cy="204.3" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="64.0" cy="272.6" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="64.0" cy="272.4" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="267.0" cy="166.7" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="267.0" cy="171.7" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="267.0" cy="169.4" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="171.5" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="168.2" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="171.2" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="166.5" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="169.4" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="178.4" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="158.8" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="169.9" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="265.3" cy="162.1" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="470.0" cy="163.8" r="4" fill="#22d3ee" opacity="0.85" />
+<circle cx="470.0" cy="174.1" r="4" fill="#22d3ee" opacity="0.85" />
+  <text x="260.0" y="328" fill="#94a3b8" font-size="11" text-anchor="middle">Actual Glucose (mg/dL)</text>
+  <text x="16" y="170.0" fill="#94a3b8" font-size="11" text-anchor="middle" transform="rotate(-90 16 170.0)">Predicted Glucose (mg/dL)</text>
+</svg>

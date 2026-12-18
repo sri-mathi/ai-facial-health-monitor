@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import validationSummary from "@/data/validation_summary.json";
 
 const datasetRows = [
   {
@@ -80,14 +81,20 @@ export default function MethodologyPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
       <div className="space-y-2">
-        <Badge variant="research">Scientific Methodology & ML Evaluation</Badge>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="research">Future Research Target: 85–95%</Badge>
+          <Badge variant="unavailable">Target Only — Not Achieved</Badge>
+          <Badge variant="experimental">
+            Last Evaluation: {validationSummary.generated_at.slice(0, 10)}
+          </Badge>
+        </div>
         <h1 className="text-3xl font-bold text-white">
           Research Methodology, Datasets & Validation
         </h1>
         <p className="text-sm text-slate-400">
+          Current Status: <strong>Pending Independent Clinical Validation</strong>.
           Transparent documentation of signal processing, computer vision,
-          dataset provenance, subject-independent evaluation protocols, and
-          clinical validation requirements.
+          dataset provenance, and measured offline evaluation metrics.
         </p>
       </div>
 

@@ -1,0 +1,694 @@
+{
+  "module": "Blood Glucose",
+  "status": "Experimental \u2013 Clinical blood glucose validation pending.",
+  "dataset": "DataverseNO Aqueous Glucose NIR Spectroscopy (doi:10.18710/NSHFAK)",
+  "modality": "NIR Absorption Spectroscopy (NOT human blood or RGB webcam)",
+  "train_samples": 252,
+  "test_samples": 114,
+  "best_model": "plsr",
+  "best_metrics_mg_dl": {
+    "mae": 49.024,
+    "rmse": 112.141,
+    "r2": 0.8408
+  },
+  "models": {
+    "plsr": {
+      "metrics_mg_dl": {
+        "mae": 49.024,
+        "rmse": 112.141,
+        "r2": 0.8408
+      },
+      "pred_vs_actual_sample": [
+        {
+          "actual": 450.5,
+          "predicted": 442.0
+        },
+        {
+          "actual": 450.5,
+          "predicted": 413.3
+        },
+        {
+          "actual": 450.5,
+          "predicted": 413.4
+        },
+        {
+          "actual": 0.0,
+          "predicted": 14.8
+        },
+        {
+          "actual": 0.0,
+          "predicted": -31.0
+        },
+        {
+          "actual": 0.0,
+          "predicted": 36.5
+        },
+        {
+          "actual": 422.2,
+          "predicted": 405.3
+        },
+        {
+          "actual": 422.2,
+          "predicted": 420.6
+        },
+        {
+          "actual": 422.2,
+          "predicted": 397.7
+        },
+        {
+          "actual": 469.9,
+          "predicted": 462.2
+        },
+        {
+          "actual": 469.9,
+          "predicted": 440.3
+        },
+        {
+          "actual": 469.9,
+          "predicted": 405.8
+        },
+        {
+          "actual": 200.5,
+          "predicted": 199.5
+        },
+        {
+          "actual": 200.5,
+          "predicted": 189.8
+        },
+        {
+          "actual": 200.5,
+          "predicted": 185.3
+        },
+        {
+          "actual": 446.7,
+          "predicted": 473.3
+        },
+        {
+          "actual": 446.7,
+          "predicted": 519.7
+        },
+        {
+          "actual": 446.7,
+          "predicted": 498.7
+        },
+        {
+          "actual": 446.7,
+          "predicted": 416.4
+        },
+        {
+          "actual": 446.7,
+          "predicted": 430.3
+        },
+        {
+          "actual": 446.7,
+          "predicted": 448.8
+        },
+        {
+          "actual": 288.3,
+          "predicted": 341.8
+        },
+        {
+          "actual": 288.3,
+          "predicted": 268.0
+        },
+        {
+          "actual": 288.3,
+          "predicted": 301.7
+        },
+        {
+          "actual": 0.0,
+          "predicted": 36.4
+        },
+        {
+          "actual": 0.0,
+          "predicted": 37.5
+        },
+        {
+          "actual": 450.5,
+          "predicted": 447.9
+        },
+        {
+          "actual": 450.5,
+          "predicted": 428.4
+        },
+        {
+          "actual": 450.5,
+          "predicted": 437.1
+        },
+        {
+          "actual": 446.7,
+          "predicted": 429.3
+        },
+        {
+          "actual": 446.7,
+          "predicted": 441.8
+        },
+        {
+          "actual": 446.7,
+          "predicted": 430.4
+        },
+        {
+          "actual": 446.7,
+          "predicted": 448.6
+        },
+        {
+          "actual": 446.7,
+          "predicted": 437.3
+        },
+        {
+          "actual": 446.7,
+          "predicted": 402.3
+        },
+        {
+          "actual": 446.7,
+          "predicted": 478.4
+        },
+        {
+          "actual": 446.7,
+          "predicted": 435.2
+        },
+        {
+          "actual": 446.7,
+          "predicted": 465.7
+        },
+        {
+          "actual": 900.9,
+          "predicted": 459.1
+        },
+        {
+          "actual": 900.9,
+          "predicted": 419.1
+        }
+      ]
+    },
+    "svr_rbf": {
+      "metrics_mg_dl": {
+        "mae": 110.79,
+        "rmse": 152.183,
+        "r2": 0.7067
+      },
+      "pred_vs_actual_sample": [
+        {
+          "actual": 450.5,
+          "predicted": 441.1
+        },
+        {
+          "actual": 450.5,
+          "predicted": 398.5
+        },
+        {
+          "actual": 450.5,
+          "predicted": 347.5
+        },
+        {
+          "actual": 0.0,
+          "predicted": 275.8
+        },
+        {
+          "actual": 0.0,
+          "predicted": 127.8
+        },
+        {
+          "actual": 0.0,
+          "predicted": 132.3
+        },
+        {
+          "actual": 422.2,
+          "predicted": 454.5
+        },
+        {
+          "actual": 422.2,
+          "predicted": 422.6
+        },
+        {
+          "actual": 422.2,
+          "predicted": 377.3
+        },
+        {
+          "actual": 469.9,
+          "predicted": 458.5
+        },
+        {
+          "actual": 469.9,
+          "predicted": 466.5
+        },
+        {
+          "actual": 469.9,
+          "predicted": 372.0
+        },
+        {
+          "actual": 200.5,
+          "predicted": 245.2
+        },
+        {
+          "actual": 200.5,
+          "predicted": 179.1
+        },
+        {
+          "actual": 200.5,
+          "predicted": 198.8
+        },
+        {
+          "actual": 446.7,
+          "predicted": 389.8
+        },
+        {
+          "actual": 446.7,
+          "predicted": 423.8
+        },
+        {
+          "actual": 446.7,
+          "predicted": 381.8
+        },
+        {
+          "actual": 446.7,
+          "predicted": 499.7
+        },
+        {
+          "actual": 446.7,
+          "predicted": 445.9
+        },
+        {
+          "actual": 446.7,
+          "predicted": 402.7
+        },
+        {
+          "actual": 288.3,
+          "predicted": 379.4
+        },
+        {
+          "actual": 288.3,
+          "predicted": 364.1
+        },
+        {
+          "actual": 288.3,
+          "predicted": 286.7
+        },
+        {
+          "actual": 0.0,
+          "predicted": 102.4
+        },
+        {
+          "actual": 0.0,
+          "predicted": 94.8
+        },
+        {
+          "actual": 450.5,
+          "predicted": 449.5
+        },
+        {
+          "actual": 450.5,
+          "predicted": 523.3
+        },
+        {
+          "actual": 450.5,
+          "predicted": 433.1
+        },
+        {
+          "actual": 446.7,
+          "predicted": 419.8
+        },
+        {
+          "actual": 446.7,
+          "predicted": 441.3
+        },
+        {
+          "actual": 446.7,
+          "predicted": 377.0
+        },
+        {
+          "actual": 446.7,
+          "predicted": 411.2
+        },
+        {
+          "actual": 446.7,
+          "predicted": 459.7
+        },
+        {
+          "actual": 446.7,
+          "predicted": 417.4
+        },
+        {
+          "actual": 446.7,
+          "predicted": 408.3
+        },
+        {
+          "actual": 446.7,
+          "predicted": 489.2
+        },
+        {
+          "actual": 446.7,
+          "predicted": 470.8
+        },
+        {
+          "actual": 900.9,
+          "predicted": 420.1
+        },
+        {
+          "actual": 900.9,
+          "predicted": 513.7
+        }
+      ]
+    },
+    "random_forest": {
+      "metrics_mg_dl": {
+        "mae": 237.434,
+        "rmse": 282.658,
+        "r2": -0.0117
+      },
+      "pred_vs_actual_sample": [
+        {
+          "actual": 450.5,
+          "predicted": 518.6
+        },
+        {
+          "actual": 450.5,
+          "predicted": 336.7
+        },
+        {
+          "actual": 450.5,
+          "predicted": 374.3
+        },
+        {
+          "actual": 0.0,
+          "predicted": 471.9
+        },
+        {
+          "actual": 0.0,
+          "predicted": 362.5
+        },
+        {
+          "actual": 0.0,
+          "predicted": 319.6
+        },
+        {
+          "actual": 422.2,
+          "predicted": 496.3
+        },
+        {
+          "actual": 422.2,
+          "predicted": 630.1
+        },
+        {
+          "actual": 422.2,
+          "predicted": 289.9
+        },
+        {
+          "actual": 469.9,
+          "predicted": 362.5
+        },
+        {
+          "actual": 469.9,
+          "predicted": 418.1
+        },
+        {
+          "actual": 469.9,
+          "predicted": 345.8
+        },
+        {
+          "actual": 200.5,
+          "predicted": 474.2
+        },
+        {
+          "actual": 200.5,
+          "predicted": 361.3
+        },
+        {
+          "actual": 200.5,
+          "predicted": 368.7
+        },
+        {
+          "actual": 446.7,
+          "predicted": 346.6
+        },
+        {
+          "actual": 446.7,
+          "predicted": 533.9
+        },
+        {
+          "actual": 446.7,
+          "predicted": 493.8
+        },
+        {
+          "actual": 446.7,
+          "predicted": 291.1
+        },
+        {
+          "actual": 446.7,
+          "predicted": 482.1
+        },
+        {
+          "actual": 446.7,
+          "predicted": 360.9
+        },
+        {
+          "actual": 288.3,
+          "predicted": 503.3
+        },
+        {
+          "actual": 288.3,
+          "predicted": 493.4
+        },
+        {
+          "actual": 288.3,
+          "predicted": 512.1
+        },
+        {
+          "actual": 0.0,
+          "predicted": 324.1
+        },
+        {
+          "actual": 0.0,
+          "predicted": 356.3
+        },
+        {
+          "actual": 450.5,
+          "predicted": 651.3
+        },
+        {
+          "actual": 450.5,
+          "predicted": 451.6
+        },
+        {
+          "actual": 450.5,
+          "predicted": 385.5
+        },
+        {
+          "actual": 446.7,
+          "predicted": 459.0
+        },
+        {
+          "actual": 446.7,
+          "predicted": 463.0
+        },
+        {
+          "actual": 446.7,
+          "predicted": 458.4
+        },
+        {
+          "actual": 446.7,
+          "predicted": 567.4
+        },
+        {
+          "actual": 446.7,
+          "predicted": 523.8
+        },
+        {
+          "actual": 446.7,
+          "predicted": 554.1
+        },
+        {
+          "actual": 446.7,
+          "predicted": 477.9
+        },
+        {
+          "actual": 446.7,
+          "predicted": 508.0
+        },
+        {
+          "actual": 446.7,
+          "predicted": 427.3
+        },
+        {
+          "actual": 900.9,
+          "predicted": 683.7
+        },
+        {
+          "actual": 900.9,
+          "predicted": 466.8
+        }
+      ]
+    },
+    "gradient_boosting": {
+      "metrics_mg_dl": {
+        "mae": 255.202,
+        "rmse": 306.167,
+        "r2": -0.187
+      },
+      "pred_vs_actual_sample": [
+        {
+          "actual": 450.5,
+          "predicted": 519.6
+        },
+        {
+          "actual": 450.5,
+          "predicted": 216.2
+        },
+        {
+          "actual": 450.5,
+          "predicted": 502.0
+        },
+        {
+          "actual": 0.0,
+          "predicted": 380.8
+        },
+        {
+          "actual": 0.0,
+          "predicted": 396.9
+        },
+        {
+          "actual": 0.0,
+          "predicted": 265.4
+        },
+        {
+          "actual": 422.2,
+          "predicted": 478.6
+        },
+        {
+          "actual": 422.2,
+          "predicted": 525.5
+        },
+        {
+          "actual": 422.2,
+          "predicted": 1.7
+        },
+        {
+          "actual": 469.9,
+          "predicted": 312.5
+        },
+        {
+          "actual": 469.9,
+          "predicted": 392.2
+        },
+        {
+          "actual": 469.9,
+          "predicted": 238.0
+        },
+        {
+          "actual": 200.5,
+          "predicted": 468.3
+        },
+        {
+          "actual": 200.5,
+          "predicted": 308.1
+        },
+        {
+          "actual": 200.5,
+          "predicted": 412.3
+        },
+        {
+          "actual": 446.7,
+          "predicted": 141.0
+        },
+        {
+          "actual": 446.7,
+          "predicted": 643.5
+        },
+        {
+          "actual": 446.7,
+          "predicted": 500.4
+        },
+        {
+          "actual": 446.7,
+          "predicted": 407.0
+        },
+        {
+          "actual": 446.7,
+          "predicted": 383.2
+        },
+        {
+          "actual": 446.7,
+          "predicted": 465.1
+        },
+        {
+          "actual": 288.3,
+          "predicted": 605.5
+        },
+        {
+          "actual": 288.3,
+          "predicted": 520.7
+        },
+        {
+          "actual": 288.3,
+          "predicted": 539.7
+        },
+        {
+          "actual": 0.0,
+          "predicted": 236.5
+        },
+        {
+          "actual": 0.0,
+          "predicted": 307.8
+        },
+        {
+          "actual": 450.5,
+          "predicted": 658.3
+        },
+        {
+          "actual": 450.5,
+          "predicted": 333.7
+        },
+        {
+          "actual": 450.5,
+          "predicted": 292.6
+        },
+        {
+          "actual": 446.7,
+          "predicted": 426.2
+        },
+        {
+          "actual": 446.7,
+          "predicted": 589.2
+        },
+        {
+          "actual": 446.7,
+          "predicted": 848.8
+        },
+        {
+          "actual": 446.7,
+          "predicted": 640.4
+        },
+        {
+          "actual": 446.7,
+          "predicted": 520.7
+        },
+        {
+          "actual": 446.7,
+          "predicted": 376.7
+        },
+        {
+          "actual": 446.7,
+          "predicted": 419.3
+        },
+        {
+          "actual": 446.7,
+          "predicted": 316.6
+        },
+        {
+          "actual": 446.7,
+          "predicted": 460.9
+        },
+        {
+          "actual": 900.9,
+          "predicted": 829.8
+        },
+        {
+          "actual": 900.9,
+          "predicted": 539.8
+        }
+      ]
+    }
+  },
+  "metrics_available": true,
+  "limitation": "Measured on aqueous PBS laboratory mixtures using an XDS NIR spectrometer. Must NOT be reported as human clinical blood glucose accuracy or used on RGB webcam inputs."
+}

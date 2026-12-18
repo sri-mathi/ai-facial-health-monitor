@@ -1,0 +1,21 @@
+{
+  "ubfc_rppg": {
+    "present": false,
+    "recordings_found": 0,
+    "valid_with_ground_truth": 0,
+    "missing_ground_truth": 0,
+    "status": "missing_or_manual_download"
+  },
+  "pure": {
+    "present": false,
+    "recordings_found": 0,
+    "status": "missing_or_manual_request"
+  },
+  "aqueous_nir_glucose": {
+    "present": true,
+    "has_readme": true,
+    "has_calibration_data": true,
+    "has_validation_data": true,
+    "status": "valid"
+  }
+}

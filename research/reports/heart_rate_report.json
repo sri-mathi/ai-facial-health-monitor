@@ -1,0 +1,28 @@
+{
+  "module": "Heart Rate",
+  "status": "Manual dataset download required for UBFC-rPPG / PURE offline benchmark",
+  "algorithms_compared": [
+    "GREEN",
+    "POS",
+    "CHROM",
+    "ICA"
+  ],
+  "datasets": {
+    "UBFC-rPPG": {
+      "recordings_found": 0,
+      "status": "manual_download_required",
+      "url": "https://drive.google.com/drive/folders/1o0XU4gTIo46YfwaWjIgbtCncc-oF44Xk"
+    },
+    "PURE": {
+      "recordings_found": 0,
+      "status": "manual_access_required",
+      "url": "https://www.tu-ilmenau.de/en/university/departments/department-of-computer-science-and-automation/profile/institutes-and-groups/institute-of-computer-and-systems-engineering/group-for-neuroinformatics-and-cognitive-robotics/data-sets-code/pulse-rate-detection-dataset-pure"
+    }
+  },
+  "participants_evaluated": 0,
+  "recordings_evaluated": 0,
+  "mae": null,
+  "rmse": null,
+  "metrics_available": false,
+  "limitation": "Live browser rPPG (POS/CHROM/ICA + SQI) is implemented and active in frontend/services/heartRate.ts; UBFC-rPPG (Google Drive) and PURE (TU Ilmenau request) require manual placement into research/datasets/hr/."
+}
