@@ -64,8 +64,9 @@ export function CameraPanel({
       case "completed":
         return { label: "Capture Complete", variant: "measured" as const };
       case "failed_quality":
+        return { label: "Retry: Hold Still & Light", variant: "danger" as const };
       case "error":
-        return { label: "Action Needed", variant: "danger" as const };
+        return { label: "Check Camera Access", variant: "danger" as const };
       default:
         return { label: "Ready", variant: "unavailable" as const };
     }
@@ -139,8 +140,10 @@ export function CameraPanel({
               <p className="text-sm font-medium text-slate-200">
                 {telemetry.status === "completed"
                   ? "Facial Video Capture Complete"
+                  : telemetry.status === "failed_quality"
+                  ? "Scan Quality Too Low — Please Retry"
                   : telemetry.status === "error"
-                  ? "Camera Access Issue"
+                  ? "Camera Permission Required"
                   : "Position Face Inside Frame"}
               </p>
               <p className="mt-1 text-xs text-slate-400 leading-relaxed">
@@ -148,11 +151,11 @@ export function CameraPanel({
                   telemetry.lightingReason ??
                   "Center your face in the oval, keep your head still, and use even front lighting."}
               </p>
-              {telemetry.status === "idle" && (
+              {(telemetry.status === "idle" || telemetry.status === "failed_quality") && (
                 <ul className="mt-3 space-y-1 text-left text-[11px] text-slate-400 bg-slate-900/75 border border-slate-800 rounded-xl px-3.5 py-2.5">
                   <li>• Sit ~40–60 cm away, centered in the oval</li>
                   <li>• Keep head still & avoid talking for 45s</li>
-                  <li>• Use even front lighting (avoid glare)</li>
+                  <li>• Use even front lighting (avoid screen flicker/glare)</li>
                 </ul>
               )}
             </div>
