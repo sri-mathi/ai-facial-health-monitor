@@ -1,12 +1,53 @@
 {
   "module": "Heart Rate",
+  "modality": "Live Facial RGB Webcam rPPG",
   "status": "Manual dataset download required for UBFC-rPPG / PURE offline benchmark",
   "algorithms_compared": [
-    "GREEN",
     "POS",
     "CHROM",
     "ICA"
   ],
+  "per_algorithm_metrics": {
+    "POS": {
+      "mae_bpm": null,
+      "rmse_bpm": null,
+      "pearson_r": null,
+      "within_3_bpm_pct": null,
+      "within_5_bpm_pct": null,
+      "mean_snr_db": null,
+      "by_sqi_band": {
+        "good_sqi_ge_60": null,
+        "moderate_sqi_35_to_59": null,
+        "low_sqi_lt_35": null
+      }
+    },
+    "CHROM": {
+      "mae_bpm": null,
+      "rmse_bpm": null,
+      "pearson_r": null,
+      "within_3_bpm_pct": null,
+      "within_5_bpm_pct": null,
+      "mean_snr_db": null,
+      "by_sqi_band": {
+        "good_sqi_ge_60": null,
+        "moderate_sqi_35_to_59": null,
+        "low_sqi_lt_35": null
+      }
+    },
+    "ICA": {
+      "mae_bpm": null,
+      "rmse_bpm": null,
+      "pearson_r": null,
+      "within_3_bpm_pct": null,
+      "within_5_bpm_pct": null,
+      "mean_snr_db": null,
+      "by_sqi_band": {
+        "good_sqi_ge_60": null,
+        "moderate_sqi_35_to_59": null,
+        "low_sqi_lt_35": null
+      }
+    }
+  },
   "datasets": {
     "UBFC-rPPG": {
       "recordings_found": 0,

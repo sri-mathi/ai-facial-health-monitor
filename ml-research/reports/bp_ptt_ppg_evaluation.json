@@ -1,1068 +1,317 @@
 {
   "dataset": "PhysioNet Pulse Transit Time PPG (v1.1.0)",
-  "modality": "Fingertip Contact PPG (500 Hz) \u2014 NOT facial webcam rPPG",
-  "total_windows": 93,
+  "modality": "Fingertip Contact PPG + ECG (500 Hz) \u2014 NOT facial webcam rPPG",
+  "evaluation_unit": "Recording-level median aggregation (15 independent subjects, 5-fold GroupKFold)",
   "unique_subjects": 15,
-  "train_subjects": [
-    "s10",
-    "s11",
-    "s12",
-    "s13",
-    "s14",
-    "s15",
-    "s2",
-    "s3",
-    "s5",
-    "s7",
-    "s9"
-  ],
-  "test_subjects": [
-    "s1",
-    "s4",
-    "s6",
-    "s8"
-  ],
+  "mean_pat_ms_summary": {
+    "min": 108.0,
+    "median": 133.0,
+    "max": 188.0
+  },
+  "target_distribution": {
+    "sbp_min": 87.0,
+    "sbp_max": 149.0,
+    "sbp_mean": 117.47,
+    "sbp_std": 14.34,
+    "dbp_min": 56.0,
+    "dbp_max": 88.5,
+    "dbp_mean": 74.43,
+    "dbp_std": 9.81
+  },
+  "diagnosis": "Cross-subject R\u00b2 remains near zero across physiological+PAT, demographic-only, and combined feature sets because N=15 sitting subjects have narrow inter-subject cuff variance relative to uncalibrated PPG/PAT baseline offsets (each subject's PAT depends on individual arterial stiffness/arm length).",
   "targets": {
     "sbp": {
-      "random_forest": {
+      "baseline_mean": {
         "metrics": {
-          "mae": 33.522,
-          "rmse": 35.493,
-          "bias": 33.232,
-          "sd_diff": 12.572,
-          "bland_altman_loa_lower": 8.59,
-          "bland_altman_loa_upper": 57.874,
-          "r2": -7.559
-        },
-        "bland_altman_points": [
-          {
-            "mean": 105.69,
-            "diff": 37.39
-          },
-          {
-            "mean": 104.55,
-            "diff": 35.09
-          },
-          {
-            "mean": 107.96,
-            "diff": 41.93
-          },
-          {
-            "mean": 106.25,
-            "diff": 38.5
-          },
-          {
-            "mean": 105.38,
-            "diff": 36.76
-          },
-          {
-            "mean": 107.41,
-            "diff": 40.83
-          },
-          {
-            "mean": 106.73,
-            "diff": 39.46
-          },
-          {
-            "mean": 108.74,
-            "diff": 43.49
-          },
-          {
-            "mean": 105.65,
-            "diff": 37.29
-          },
-          {
-            "mean": 107.28,
-            "diff": 40.56
-          },
-          {
-            "mean": 104.01,
-            "diff": 34.01
-          },
-          {
-            "mean": 105.75,
-            "diff": 37.51
-          },
-          {
-            "mean": 106.37,
-            "diff": 38.74
-          },
-          {
-            "mean": 107.53,
-            "diff": 41.05
-          },
-          {
-            "mean": 106.67,
-            "diff": 39.33
-          },
-          {
-            "mean": 109.59,
-            "diff": 45.17
-          },
-          {
-            "mean": 109.89,
-            "diff": 45.78
-          },
-          {
-            "mean": 108.83,
-            "diff": 43.66
-          },
-          {
-            "mean": 105.28,
-            "diff": 36.55
-          },
-          {
-            "mean": 104.96,
-            "diff": 35.93
-          },
-          {
-            "mean": 107.09,
-            "diff": 40.18
-          },
-          {
-            "mean": 107.71,
-            "diff": 41.43
-          },
-          {
-            "mean": 107.85,
-            "diff": 41.71
-          },
-          {
-            "mean": 105.92,
-            "diff": 37.83
-          },
-          {
-            "mean": 101.85,
-            "diff": 29.69
-          },
-          {
-            "mean": 104.48,
-            "diff": 34.96
-          },
-          {
-            "mean": 104.37,
-            "diff": 34.74
-          },
-          {
-            "mean": 106.57,
-            "diff": 39.13
-          },
-          {
-            "mean": 104.69,
-            "diff": 35.37
-          },
-          {
-            "mean": 104.8,
-            "diff": 35.6
-          },
-          {
-            "mean": 107.39,
-            "diff": 40.79
-          },
-          {
-            "mean": 102.31,
-            "diff": 30.61
-          },
-          {
-            "mean": 106.51,
-            "diff": 39.03
-          },
-          {
-            "mean": 106.74,
-            "diff": 39.49
-          },
-          {
-            "mean": 108.02,
-            "diff": 42.04
-          },
-          {
-            "mean": 103.43,
-            "diff": 32.85
-          },
-          {
-            "mean": 107.88,
-            "diff": 41.75
-          },
-          {
-            "mean": 104.89,
-            "diff": 35.79
-          },
-          {
-            "mean": 104.6,
-            "diff": 35.21
-          },
-          {
-            "mean": 107.7,
-            "diff": 41.39
-          }
-        ]
+          "mae": 10.378,
+          "rmse": 14.134,
+          "bias": -0.0,
+          "sd_diff": 14.63,
+          "bland_altman_loa_lower": -28.675,
+          "bland_altman_loa_upper": 28.675,
+          "r2": -0.0402
+        }
+      },
+      "baseline_median": {
+        "metrics": {
+          "mae": 10.6,
+          "rmse": 14.24,
+          "bias": 0.633,
+          "sd_diff": 14.725,
+          "bland_altman_loa_lower": -28.228,
+          "bland_altman_loa_upper": 29.495,
+          "r2": -0.0559
+        }
+      },
+      "ridge": {
+        "metrics": {
+          "mae": 13.747,
+          "rmse": 17.556,
+          "bias": -0.225,
+          "sd_diff": 18.171,
+          "bland_altman_loa_lower": -35.839,
+          "bland_altman_loa_upper": 35.39,
+          "r2": -0.6048
+        }
       },
       "svr_rbf": {
         "metrics": {
-          "mae": 28.732,
-          "rmse": 30.47,
-          "bias": 28.698,
-          "sd_diff": 10.326,
-          "bland_altman_loa_lower": 8.459,
-          "bland_altman_loa_upper": 48.937,
-          "r2": -5.308
-        },
-        "bland_altman_points": [
-          {
-            "mean": 103.87,
-            "diff": 33.74
-          },
-          {
-            "mean": 103.72,
-            "diff": 33.44
-          },
-          {
-            "mean": 103.91,
-            "diff": 33.83
-          },
-          {
-            "mean": 103.22,
-            "diff": 32.45
-          },
-          {
-            "mean": 103.19,
-            "diff": 32.38
-          },
-          {
-            "mean": 103.75,
-            "diff": 33.49
-          },
-          {
-            "mean": 103.42,
-            "diff": 32.84
-          },
-          {
-            "mean": 104.53,
-            "diff": 35.05
-          },
-          {
-            "mean": 104.34,
-            "diff": 34.67
-          },
-          {
-            "mean": 103.69,
-            "diff": 33.37
-          },
-          {
-            "mean": 102.71,
-            "diff": 31.42
-          },
-          {
-            "mean": 103.25,
-            "diff": 32.5
-          },
-          {
-            "mean": 103.24,
-            "diff": 32.49
-          },
-          {
-            "mean": 103.51,
-            "diff": 33.02
-          },
-          {
-            "mean": 103.69,
-            "diff": 33.38
-          },
-          {
-            "mean": 103.67,
-            "diff": 33.34
-          },
-          {
-            "mean": 103.86,
-            "diff": 33.73
-          },
-          {
-            "mean": 103.84,
-            "diff": 33.68
-          },
-          {
-            "mean": 103.4,
-            "diff": 32.81
-          },
-          {
-            "mean": 103.27,
-            "diff": 32.55
-          },
-          {
-            "mean": 103.43,
-            "diff": 32.86
-          },
-          {
-            "mean": 103.26,
-            "diff": 32.53
-          },
-          {
-            "mean": 103.39,
-            "diff": 32.78
-          },
-          {
-            "mean": 102.96,
-            "diff": 31.92
-          },
-          {
-            "mean": 103.38,
-            "diff": 32.75
-          },
-          {
-            "mean": 102.84,
-            "diff": 31.69
-          },
-          {
-            "mean": 102.94,
-            "diff": 31.87
-          },
-          {
-            "mean": 103.03,
-            "diff": 32.06
-          },
-          {
-            "mean": 102.58,
-            "diff": 31.17
-          },
-          {
-            "mean": 102.92,
-            "diff": 31.84
-          },
-          {
-            "mean": 103.12,
-            "diff": 32.24
-          },
-          {
-            "mean": 103.15,
-            "diff": 32.29
-          },
-          {
-            "mean": 103.61,
-            "diff": 33.22
-          },
-          {
-            "mean": 103.3,
-            "diff": 32.6
-          },
-          {
-            "mean": 103.91,
-            "diff": 33.83
-          },
-          {
-            "mean": 103.23,
-            "diff": 32.46
-          },
-          {
-            "mean": 103.22,
-            "diff": 32.44
-          },
-          {
-            "mean": 103.61,
-            "diff": 33.21
-          },
-          {
-            "mean": 103.48,
-            "diff": 32.95
-          },
-          {
-            "mean": 103.63,
-            "diff": 33.25
-          }
-        ]
+          "mae": 9.572,
+          "rmse": 13.913,
+          "bias": 0.61,
+          "sd_diff": 14.388,
+          "bland_altman_loa_lower": -27.59,
+          "bland_altman_loa_upper": 28.809,
+          "r2": -0.0079
+        }
       },
-      "gradient_boosting": {
+      "random_forest": {
         "metrics": {
-          "mae": 35.621,
-          "rmse": 37.745,
-          "bias": 35.498,
-          "sd_diff": 12.939,
-          "bland_altman_loa_lower": 10.137,
-          "bland_altman_loa_upper": 60.858,
-          "r2": -8.679
-        },
-        "bland_altman_points": [
-          {
-            "mean": 106.41,
-            "diff": 38.83
-          },
-          {
-            "mean": 104.46,
-            "diff": 34.92
-          },
-          {
-            "mean": 107.56,
-            "diff": 41.12
-          },
-          {
-            "mean": 106.95,
-            "diff": 39.9
-          },
-          {
-            "mean": 107.15,
-            "diff": 40.3
-          },
-          {
-            "mean": 107.26,
-            "diff": 40.52
-          },
-          {
-            "mean": 107.29,
-            "diff": 40.58
-          },
-          {
-            "mean": 107.95,
-            "diff": 41.9
-          },
-          {
-            "mean": 106.45,
-            "diff": 38.9
-          },
-          {
-            "mean": 109.73,
-            "diff": 45.46
-          },
-          {
-            "mean": 104.44,
-            "diff": 34.89
-          },
-          {
-            "mean": 106.67,
-            "diff": 39.35
-          },
-          {
-            "mean": 107.04,
-            "diff": 40.08
-          },
-          {
-            "mean": 109.54,
-            "diff": 45.08
-          },
-          {
-            "mean": 106.98,
-            "diff": 39.97
-          },
-          {
-            "mean": 112.48,
-            "diff": 50.95
-          },
-          {
-            "mean": 108.01,
-            "diff": 42.02
-          },
-          {
-            "mean": 109.33,
-            "diff": 44.65
-          },
-          {
-            "mean": 106.35,
-            "diff": 38.69
-          },
-          {
-            "mean": 105.87,
-            "diff": 37.74
-          },
-          {
-            "mean": 109.78,
-            "diff": 45.55
-          },
-          {
-            "mean": 110.07,
-            "diff": 46.13
-          },
-          {
-            "mean": 110.07,
-            "diff": 46.13
-          },
-          {
-            "mean": 107.3,
-            "diff": 40.6
-          },
-          {
-            "mean": 102.27,
-            "diff": 30.53
-          },
-          {
-            "mean": 103.7,
-            "diff": 33.4
-          },
-          {
-            "mean": 105.91,
-            "diff": 37.83
-          },
-          {
-            "mean": 107.47,
-            "diff": 40.94
-          },
-          {
-            "mean": 104.01,
-            "diff": 34.02
-          },
-          {
-            "mean": 106.95,
-            "diff": 39.89
-          },
-          {
-            "mean": 110.08,
-            "diff": 46.17
-          },
-          {
-            "mean": 105.8,
-            "diff": 37.6
-          },
-          {
-            "mean": 107.51,
-            "diff": 41.02
-          },
-          {
-            "mean": 107.31,
-            "diff": 40.62
-          },
-          {
-            "mean": 109.88,
-            "diff": 45.75
-          },
-          {
-            "mean": 106.71,
-            "diff": 39.42
-          },
-          {
-            "mean": 109.76,
-            "diff": 45.52
-          },
-          {
-            "mean": 103.92,
-            "diff": 33.85
-          },
-          {
-            "mean": 106.35,
-            "diff": 38.69
-          },
-          {
-            "mean": 109.91,
-            "diff": 45.81
-          }
-        ]
+          "mae": 13.106,
+          "rmse": 15.966,
+          "bias": -0.705,
+          "sd_diff": 16.511,
+          "bland_altman_loa_lower": -33.066,
+          "bland_altman_loa_upper": 31.655,
+          "r2": -0.3274
+        }
       }
     },
     "dbp": {
-      "random_forest": {
+      "baseline_mean": {
         "metrics": {
-          "mae": 15.99,
-          "rmse": 16.509,
-          "bias": 14.78,
-          "sd_diff": 7.417,
-          "bland_altman_loa_lower": 0.243,
-          "bland_altman_loa_upper": 29.318,
-          "r2": -2.986
-        },
-        "bland_altman_points": [
-          {
-            "mean": 68.14,
-            "diff": 18.28
-          },
-          {
-            "mean": 67.47,
-            "diff": 16.93
-          },
-          {
-            "mean": 67.78,
-            "diff": 17.56
-          },
-          {
-            "mean": 67.75,
-            "diff": 17.5
-          },
-          {
-            "mean": 67.34,
-            "diff": 16.68
-          },
-          {
-            "mean": 67.9,
-            "diff": 17.79
-          },
-          {
-            "mean": 67.77,
-            "diff": 17.53
-          },
-          {
-            "mean": 68.34,
-            "diff": 18.69
-          },
-          {
-            "mean": 68.0,
-            "diff": 17.99
-          },
-          {
-            "mean": 67.81,
-            "diff": 17.63
-          },
-          {
-            "mean": 67.29,
-            "diff": 16.57
-          },
-          {
-            "mean": 67.64,
-            "diff": 17.29
-          },
-          {
-            "mean": 67.77,
-            "diff": 17.55
-          },
-          {
-            "mean": 68.12,
-            "diff": 18.25
-          },
-          {
-            "mean": 68.07,
-            "diff": 18.13
-          },
-          {
-            "mean": 68.93,
-            "diff": 19.85
-          },
-          {
-            "mean": 69.03,
-            "diff": 20.07
-          },
-          {
-            "mean": 68.14,
-            "diff": 18.29
-          },
-          {
-            "mean": 67.56,
-            "diff": 17.12
-          },
-          {
-            "mean": 67.53,
-            "diff": 17.07
-          },
-          {
-            "mean": 67.75,
-            "diff": 17.51
-          },
-          {
-            "mean": 68.53,
-            "diff": 19.06
-          },
-          {
-            "mean": 68.58,
-            "diff": 19.15
-          },
-          {
-            "mean": 67.69,
-            "diff": 17.39
-          },
-          {
-            "mean": 67.42,
-            "diff": 16.84
-          },
-          {
-            "mean": 67.3,
-            "diff": 16.61
-          },
-          {
-            "mean": 67.56,
-            "diff": 17.12
-          },
-          {
-            "mean": 67.88,
-            "diff": 17.75
-          },
-          {
-            "mean": 67.0,
-            "diff": 16.01
-          },
-          {
-            "mean": 67.48,
-            "diff": 16.97
-          },
-          {
-            "mean": 67.92,
-            "diff": 17.84
-          },
-          {
-            "mean": 67.45,
-            "diff": 16.91
-          },
-          {
-            "mean": 67.29,
-            "diff": 16.58
-          },
-          {
-            "mean": 68.08,
-            "diff": 18.15
-          },
-          {
-            "mean": 68.53,
-            "diff": 19.07
-          },
-          {
-            "mean": 67.44,
-            "diff": 16.87
-          },
-          {
-            "mean": 68.3,
-            "diff": 18.6
-          },
-          {
-            "mean": 67.19,
-            "diff": 16.39
-          },
-          {
-            "mean": 67.71,
-            "diff": 17.41
-          },
-          {
-            "mean": 68.55,
-            "diff": 19.1
-          }
-        ]
+          "mae": 8.144,
+          "rmse": 9.86,
+          "bias": -0.0,
+          "sd_diff": 10.206,
+          "bland_altman_loa_lower": -20.004,
+          "bland_altman_loa_upper": 20.004,
+          "r2": -0.083
+        }
+      },
+      "baseline_median": {
+        "metrics": {
+          "mae": 8.35,
+          "rmse": 10.032,
+          "bias": 0.117,
+          "sd_diff": 10.383,
+          "bland_altman_loa_lower": -20.234,
+          "bland_altman_loa_upper": 20.468,
+          "r2": -0.1212
+        }
+      },
+      "ridge": {
+        "metrics": {
+          "mae": 8.826,
+          "rmse": 10.403,
+          "bias": -0.82,
+          "sd_diff": 10.735,
+          "bland_altman_loa_lower": -21.86,
+          "bland_altman_loa_upper": 20.22,
+          "r2": -0.2056
+        }
       },
       "svr_rbf": {
         "metrics": {
-          "mae": 13.969,
-          "rmse": 14.408,
-          "bias": 12.78,
-          "sd_diff": 6.71,
-          "bland_altman_loa_lower": -0.372,
-          "bland_altman_loa_upper": 25.932,
-          "r2": -2.036
-        },
-        "bland_altman_points": [
-          {
-            "mean": 67.2,
-            "diff": 16.4
-          },
-          {
-            "mean": 67.1,
-            "diff": 16.2
-          },
-          {
-            "mean": 67.12,
-            "diff": 16.23
-          },
-          {
-            "mean": 66.47,
-            "diff": 14.95
-          },
-          {
-            "mean": 66.57,
-            "diff": 15.14
-          },
-          {
-            "mean": 66.88,
-            "diff": 15.75
-          },
-          {
-            "mean": 66.44,
-            "diff": 14.89
-          },
-          {
-            "mean": 67.39,
-            "diff": 16.79
-          },
-          {
-            "mean": 67.69,
-            "diff": 17.38
-          },
-          {
-            "mean": 66.69,
-            "diff": 15.39
-          },
-          {
-            "mean": 66.25,
-            "diff": 14.49
-          },
-          {
-            "mean": 66.72,
-            "diff": 15.44
-          },
-          {
-            "mean": 66.6,
-            "diff": 15.19
-          },
-          {
-            "mean": 66.82,
-            "diff": 15.64
-          },
-          {
-            "mean": 66.98,
-            "diff": 15.95
-          },
-          {
-            "mean": 67.03,
-            "diff": 16.06
-          },
-          {
-            "mean": 67.2,
-            "diff": 16.41
-          },
-          {
-            "mean": 67.18,
-            "diff": 16.37
-          },
-          {
-            "mean": 66.7,
-            "diff": 15.4
-          },
-          {
-            "mean": 66.71,
-            "diff": 15.41
-          },
-          {
-            "mean": 66.7,
-            "diff": 15.4
-          },
-          {
-            "mean": 66.42,
-            "diff": 14.83
-          },
-          {
-            "mean": 66.49,
-            "diff": 14.99
-          },
-          {
-            "mean": 66.19,
-            "diff": 14.39
-          },
-          {
-            "mean": 67.09,
-            "diff": 16.18
-          },
-          {
-            "mean": 66.75,
-            "diff": 15.49
-          },
-          {
-            "mean": 66.2,
-            "diff": 14.41
-          },
-          {
-            "mean": 66.34,
-            "diff": 14.67
-          },
-          {
-            "mean": 66.52,
-            "diff": 15.04
-          },
-          {
-            "mean": 66.31,
-            "diff": 14.63
-          },
-          {
-            "mean": 66.2,
-            "diff": 14.39
-          },
-          {
-            "mean": 66.62,
-            "diff": 15.24
-          },
-          {
-            "mean": 66.9,
-            "diff": 15.8
-          },
-          {
-            "mean": 66.28,
-            "diff": 14.56
-          },
-          {
-            "mean": 66.57,
-            "diff": 15.13
-          },
-          {
-            "mean": 66.52,
-            "diff": 15.05
-          },
-          {
-            "mean": 66.2,
-            "diff": 14.39
-          },
-          {
-            "mean": 67.04,
-            "diff": 16.07
-          },
-          {
-            "mean": 66.57,
-            "diff": 15.14
-          },
-          {
-            "mean": 66.53,
-            "diff": 15.07
-          }
-        ]
+          "mae": 8.02,
+          "rmse": 9.59,
+          "bias": 0.626,
+          "sd_diff": 9.906,
+          "bland_altman_loa_lower": -18.79,
+          "bland_altman_loa_upper": 20.041,
+          "r2": -0.0246
+        }
       },
-      "gradient_boosting": {
+      "random_forest": {
         "metrics": {
-          "mae": 16.002,
-          "rmse": 16.591,
-          "bias": 15.023,
-          "sd_diff": 7.102,
-          "bland_altman_loa_lower": 1.104,
-          "bland_altman_loa_upper": 28.942,
-          "r2": -3.026
+          "mae": 7.259,
+          "rmse": 9.085,
+          "bias": -0.029,
+          "sd_diff": 9.403,
+          "bland_altman_loa_lower": -18.46,
+          "bland_altman_loa_upper": 18.402,
+          "r2": 0.0806
+        }
+      }
+    }
+  },
+  "feature_set_comparison": {
+    "sbp": {
+      "demographic_only": {
+        "ridge": {
+          "mae": 7.65,
+          "rmse": 9.6,
+          "bias": -0.646,
+          "sd_diff": 9.915,
+          "bland_altman_loa_lower": -20.079,
+          "bland_altman_loa_upper": 18.787,
+          "r2": 0.5201
         },
-        "bland_altman_points": [
-          {
-            "mean": 68.5,
-            "diff": 18.99
-          },
-          {
-            "mean": 67.76,
-            "diff": 17.52
-          },
-          {
-            "mean": 67.39,
-            "diff": 16.77
-          },
-          {
-            "mean": 67.82,
-            "diff": 17.63
-          },
-          {
-            "mean": 67.84,
-            "diff": 17.68
-          },
-          {
-            "mean": 67.49,
-            "diff": 16.98
-          },
-          {
-            "mean": 67.72,
-            "diff": 17.44
-          },
-          {
-            "mean": 67.88,
-            "diff": 17.77
-          },
-          {
-            "mean": 68.39,
-            "diff": 18.78
-          },
-          {
-            "mean": 67.59,
-            "diff": 17.18
-          },
-          {
-            "mean": 67.79,
-            "diff": 17.58
-          },
-          {
-            "mean": 67.84,
-            "diff": 17.69
-          },
-          {
-            "mean": 67.78,
-            "diff": 17.56
-          },
-          {
-            "mean": 67.59,
-            "diff": 17.18
-          },
-          {
-            "mean": 68.07,
-            "diff": 18.14
-          },
-          {
-            "mean": 68.79,
-            "diff": 19.58
-          },
-          {
-            "mean": 68.47,
-            "diff": 18.93
-          },
-          {
-            "mean": 68.2,
-            "diff": 18.4
-          },
-          {
-            "mean": 67.79,
-            "diff": 17.58
-          },
-          {
-            "mean": 67.79,
-            "diff": 17.58
-          },
-          {
-            "mean": 67.79,
-            "diff": 17.58
-          },
-          {
-            "mean": 68.14,
-            "diff": 18.29
-          },
-          {
-            "mean": 68.15,
-            "diff": 18.3
-          },
-          {
-            "mean": 67.87,
-            "diff": 17.73
-          },
-          {
-            "mean": 67.54,
-            "diff": 17.09
-          },
-          {
-            "mean": 67.81,
-            "diff": 17.61
-          },
-          {
-            "mean": 67.91,
-            "diff": 17.81
-          },
-          {
-            "mean": 67.87,
-            "diff": 17.74
-          },
-          {
-            "mean": 67.79,
-            "diff": 17.58
-          },
-          {
-            "mean": 67.85,
-            "diff": 17.7
-          },
-          {
-            "mean": 67.96,
-            "diff": 17.92
-          },
-          {
-            "mean": 67.87,
-            "diff": 17.73
-          },
-          {
-            "mean": 67.79,
-            "diff": 17.57
-          },
-          {
-            "mean": 67.89,
-            "diff": 17.77
-          },
-          {
-            "mean": 67.6,
-            "diff": 17.21
-          },
-          {
-            "mean": 67.83,
-            "diff": 17.65
-          },
-          {
-            "mean": 67.62,
-            "diff": 17.23
-          },
-          {
-            "mean": 67.8,
-            "diff": 17.59
-          },
-          {
-            "mean": 67.77,
-            "diff": 17.53
-          },
-          {
-            "mean": 68.04,
-            "diff": 18.08
-          }
-        ]
+        "svr_rbf": {
+          "mae": 9.756,
+          "rmse": 13.29,
+          "bias": 0.439,
+          "sd_diff": 13.749,
+          "bland_altman_loa_lower": -26.51,
+          "bland_altman_loa_upper": 27.388,
+          "r2": 0.0803
+        },
+        "random_forest": {
+          "mae": 9.228,
+          "rmse": 11.853,
+          "bias": -0.161,
+          "sd_diff": 12.268,
+          "bland_altman_loa_lower": -24.206,
+          "bland_altman_loa_upper": 23.885,
+          "r2": 0.2684
+        }
+      },
+      "physiological_plus_pat": {
+        "ridge": {
+          "mae": 13.747,
+          "rmse": 17.556,
+          "bias": -0.225,
+          "sd_diff": 18.171,
+          "bland_altman_loa_lower": -35.839,
+          "bland_altman_loa_upper": 35.39,
+          "r2": -0.6048
+        },
+        "svr_rbf": {
+          "mae": 9.572,
+          "rmse": 13.913,
+          "bias": 0.61,
+          "sd_diff": 14.388,
+          "bland_altman_loa_lower": -27.59,
+          "bland_altman_loa_upper": 28.809,
+          "r2": -0.0079
+        },
+        "random_forest": {
+          "mae": 13.106,
+          "rmse": 15.966,
+          "bias": -0.705,
+          "sd_diff": 16.511,
+          "bland_altman_loa_lower": -33.066,
+          "bland_altman_loa_upper": 31.655,
+          "r2": -0.3274
+        }
+      },
+      "combined_physio_demo": {
+        "ridge": {
+          "mae": 9.217,
+          "rmse": 12.882,
+          "bias": -0.556,
+          "sd_diff": 13.322,
+          "bland_altman_loa_lower": -26.667,
+          "bland_altman_loa_upper": 25.555,
+          "r2": 0.1359
+        },
+        "svr_rbf": {
+          "mae": 9.213,
+          "rmse": 13.14,
+          "bias": -0.182,
+          "sd_diff": 13.6,
+          "bland_altman_loa_lower": -26.837,
+          "bland_altman_loa_upper": 26.474,
+          "r2": 0.101
+        },
+        "random_forest": {
+          "mae": 10.443,
+          "rmse": 13.626,
+          "bias": 0.841,
+          "sd_diff": 14.078,
+          "bland_altman_loa_lower": -26.751,
+          "bland_altman_loa_upper": 28.433,
+          "r2": 0.0332
+        }
+      }
+    },
+    "dbp": {
+      "demographic_only": {
+        "ridge": {
+          "mae": 6.964,
+          "rmse": 8.605,
+          "bias": -0.11,
+          "sd_diff": 8.906,
+          "bland_altman_loa_lower": -17.566,
+          "bland_altman_loa_upper": 17.346,
+          "r2": 0.1751
+        },
+        "svr_rbf": {
+          "mae": 8.034,
+          "rmse": 9.463,
+          "bias": 0.077,
+          "sd_diff": 9.795,
+          "bland_altman_loa_lower": -19.121,
+          "bland_altman_loa_upper": 19.275,
+          "r2": 0.0023
+        },
+        "random_forest": {
+          "mae": 9.256,
+          "rmse": 11.32,
+          "bias": -0.836,
+          "sd_diff": 11.685,
+          "bland_altman_loa_lower": -23.739,
+          "bland_altman_loa_upper": 22.067,
+          "r2": -0.4275
+        }
+      },
+      "physiological_plus_pat": {
+        "ridge": {
+          "mae": 8.826,
+          "rmse": 10.403,
+          "bias": -0.82,
+          "sd_diff": 10.735,
+          "bland_altman_loa_lower": -21.86,
+          "bland_altman_loa_upper": 20.22,
+          "r2": -0.2056
+        },
+        "svr_rbf": {
+          "mae": 8.02,
+          "rmse": 9.59,
+          "bias": 0.626,
+          "sd_diff": 9.906,
+          "bland_altman_loa_lower": -18.79,
+          "bland_altman_loa_upper": 20.041,
+          "r2": -0.0246
+        },
+        "random_forest": {
+          "mae": 7.259,
+          "rmse": 9.085,
+          "bias": -0.029,
+          "sd_diff": 9.403,
+          "bland_altman_loa_lower": -18.46,
+          "bland_altman_loa_upper": 18.402,
+          "r2": 0.0806
+        }
+      },
+      "combined_physio_demo": {
+        "ridge": {
+          "mae": 6.464,
+          "rmse": 8.138,
+          "bias": -0.855,
+          "sd_diff": 8.377,
+          "bland_altman_loa_lower": -17.274,
+          "bland_altman_loa_upper": 15.563,
+          "r2": 0.2622
+        },
+        "svr_rbf": {
+          "mae": 7.657,
+          "rmse": 9.127,
+          "bias": 0.513,
+          "sd_diff": 9.433,
+          "bland_altman_loa_lower": -17.975,
+          "bland_altman_loa_upper": 19.001,
+          "r2": 0.0719
+        },
+        "random_forest": {
+          "mae": 7.357,
+          "rmse": 9.237,
+          "bias": 0.07,
+          "sd_diff": 9.561,
+          "bland_altman_loa_lower": -18.669,
+          "bland_altman_loa_upper": 18.81,
+          "r2": 0.0495
+        }
       }
     }
   }

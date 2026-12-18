@@ -51,8 +51,9 @@ class TestResearchApi(unittest.TestCase):
         self.assertEqual(resp.status_code, 200)
         data = resp.json()
         self.assertEqual(data["module"], "Blood Glucose")
-        self.assertEqual(data["best_model"], "plsr")
-        self.assertEqual(data["best_metrics_mg_dl"]["mae"], 49.024)
+        self.assertEqual(data["best_model"], "svr_rbf")
+        self.assertEqual(data["best_metrics_mg_dl"]["mae"], 206.631)
+        self.assertIn("official_calibration_to_validation_reproduction", data)
 
     def test_blocks_arbitrary_file_access(self) -> None:
         with self.assertRaises(HTTPException) as ctx:

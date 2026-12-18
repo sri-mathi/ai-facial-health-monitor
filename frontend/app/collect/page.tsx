@@ -10,6 +10,7 @@ import { useFacialScan } from "@/hooks/useFacialScan";
 import {
   buildPairedResearchPayload,
   savePairedResearchSample,
+  validatePairedCollectionQuality,
 } from "@/services/pairedCollectionService";
 
 export default function PairedCollectPage() {
@@ -33,6 +34,8 @@ export default function PairedCollectPage() {
   const [refDbp, setRefDbp] = useState("");
   const [refHba1c, setRefHba1c] = useState("");
   const [refTotalChol, setRefTotalChol] = useState("");
+  const [refHr, setRefHr] = useState("");
+  const [cameraDistanceCm, setCameraDistanceCm] = useState("50");
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -50,11 +53,19 @@ export default function PairedCollectPage() {
     bpFeatures: bpResult?.features ?? null,
     glucoseFeatures: glucoseResult?.features ?? null,
     cholesterolCv: cholesterolResult?.cvAnalysis ?? null,
+    webcamFps: telemetry.fps,
+    durationSec: telemetry.elapsedSeconds,
+    faceLocked: telemetry.faceDetected,
+    roiVisible: (glucoseResult?.features?.activeRoiCount ?? 0) >= 3,
+    cameraDistanceCm: parseNum(cameraDistanceCm),
+    refHr: parseNum(refHr),
     refSbp: parseNum(refSbp),
     refDbp: parseNum(refDbp),
     refHba1c: parseNum(refHba1c),
     refTotalChol: parseNum(refTotalChol),
   };
+
+  const qualityReport = validatePairedCollectionQuality(currentInput);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -146,6 +157,43 @@ export default function PairedCollectPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="space-y-1">
                     <label className="text-[11px] text-slate-400">
+                      Ref HR (BPM)
+                    </label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      value={refHr}
+                      onChange={(e) => setRefHr(e.target.value)}
+                      placeholder="Optional"
+                      className="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-2.5 py-1.5 text-xs text-white"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[11px] text-slate-400">
+                      Camera Dist (cm)
+                    </label>
+                    <input
+                      type="number"
+                      step="1"
+                      value={cameraDistanceCm}
+                      onChange={(e) => setCameraDistanceCm(e.target.value)}
+                      placeholder="50"
+                      className="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-2.5 py-1.5 text-xs text-white"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[11px] text-slate-400">
+                      Webcam FPS
+                    </label>
+                    <div className="rounded-lg border border-slate-800 bg-slate-950/60 px-2.5 py-1.5 text-xs font-mono text-slate-300">
+                      {telemetry.fps} FPS • {telemetry.lightingQuality}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-[11px] text-slate-400">
                       Cuff SBP (mmHg)
                     </label>
                     <input
@@ -209,6 +257,32 @@ export default function PairedCollectPage() {
                   features and reference values under a pseudonymous ID (no raw
                   facial video).
                 </label>
+
+                <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-white">
+                      Pre-Submission Data Quality Checklist
+                    </span>
+                    <Badge variant={qualityReport.suitable ? "measured" : "unavailable"}>
+                      {qualityReport.suitable ? "Suitable" : "Incomplete / Flagged"}
+                    </Badge>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[11px]">
+                    {qualityReport.checks.map((c) => (
+                      <div
+                        key={c.id}
+                        className={`rounded-lg border px-2 py-1 ${
+                          c.passed
+                            ? "border-emerald-500/30 bg-emerald-950/20 text-emerald-300"
+                            : "border-amber-500/30 bg-amber-950/20 text-amber-300"
+                        }`}
+                      >
+                        <div className="font-medium">{c.label}</div>
+                        <div className="text-[10px] opacity-80">{c.detail}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
                 {statusMsg && (
                   <p className="text-xs text-cyan-300">{statusMsg}</p>

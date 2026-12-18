@@ -1,9 +1,11 @@
 """
-Phase 8B — Offline NIR Spectroscopy Glucose regression on DataverseNO
+Phase 13.1 & 13.5 — Offline NIR Spectroscopy Glucose regression on DataverseNO
 'Aqueous glucose measured by NIR spectroscopy' (doi:10.18710/NSHFAK).
 
-IMPORTANT: NIR spectroscopy is a completely different modality from RGB webcams.
-Models trained here are NOT transferred to the RGB webcam pipeline.
+Uses CalibrationData.txt + ValidationData.txt with Leave-One-Cuvette-Out
+grouped CV to prevent cuvette leakage, delegates evaluation to
+research/evaluation/glucose_evaluator.py, and exports the validated
+offline NIR PLSR pipeline under ml-research/models/glucose/ (NOT for RGB webcam).
 """
 
 from __future__ import annotations
@@ -13,84 +15,75 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 from sklearn.cross_decomposition import PLSRegression
-from sklearn.decomposition import PCA
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-from sklearn.model_selection import GroupShuffleSplit
-from sklearn.pipeline import make_pipeline
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVR
 
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-from preprocessing.spectral_features import preprocess_optical_spectra
+ROOT_DIR = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT_DIR / "research" / "evaluation"))
+sys.path.append(str(Path(__file__).resolve().parent))
+from dataset_loader import load_aqueous_nir_split
+from export_models import export_validated_model
+from glucose_evaluator import evaluate_glucose, preprocess_nir
 
-DATA_FILE = (
-    Path(__file__).resolve().parents[1]
-    / "datasets"
-    / "glucose"
-    / "aqueous_nir"
-    / "ValidationData.txt"
-)
+DATASETS_DIR = ROOT_DIR / "research" / "datasets"
 REPORTS_DIR = Path(__file__).resolve().parents[1] / "reports"
 
 
 def main() -> None:
-    if not DATA_FILE.exists():
-        print(f"[INFO] Missing {DATA_FILE}")
-        return
-
-    # 9 metadata cols + 4200 NIR wavelength columns (UTF-16 encoded with header row)
-    df = pd.read_csv(DATA_FILE, sep="\t", header=0, encoding="utf-16")
-    y_mM = pd.to_numeric(df.iloc[:, 0], errors="raise").to_numpy(dtype=float)
-    y_mg_dl = y_mM * 18.0182
-    mixture_groups = df.iloc[:, 6].to_numpy()  # Kuvette ID (3 unique cuvettes)
-    X_raw = df.iloc[:, 9:].to_numpy(dtype=float)
-
-    # Subsample wavelengths cleanly (every 10th bin -> 420 spectral channels) after SNV + SavGol
-    X_proc = preprocess_optical_spectra(X_raw, window_length=15, polyorder=2, deriv=1)[:, ::10]
-
-    splitter = GroupShuffleSplit(n_splits=1, test_size=1, random_state=42)
-    train_idx, test_idx = next(splitter.split(X_proc, y_mg_dl, groups=mixture_groups))
-
-    X_train, X_test = X_proc[train_idx], X_proc[test_idx]
-    y_train, y_test = y_mg_dl[train_idx], y_mg_dl[test_idx]
-
-    models = {
-        "plsr": PLSRegression(n_components=8),
-        "svr_rbf": make_pipeline(StandardScaler(), PCA(n_components=20), SVR(kernel="rbf", C=50.0)),
-        "random_forest": make_pipeline(PCA(n_components=20), RandomForestRegressor(n_estimators=100, random_state=42)),
-    }
-
-    results = {}
-    for name, model in models.items():
-        model.fit(X_train, y_train)
-        preds = np.asarray(model.predict(X_test)).ravel()
-        results[name] = {
-            "mae_mg_dl": round(float(mean_absolute_error(y_test, preds)), 2),
-            "rmse_mg_dl": round(float(np.sqrt(mean_squared_error(y_test, preds))), 2),
-            "r2": round(float(r2_score(y_test, preds)), 3),
-            "pred_vs_actual": [
-                {"actual": round(float(yt), 1), "predicted": round(float(yp), 1)}
-                for yt, yp in zip(y_test[:40], preds[:40])
-            ],
-        }
-
-    report = {
-        "dataset": "DataverseNO Aqueous Glucose NIR Spectroscopy (doi:10.18710/NSHFAK)",
-        "modality": "NIR Absorption Spectroscopy (XDS Rapid Content Analyzer) — NOT RGB webcam",
-        "total_samples": int(len(df)),
-        "train_samples": int(len(train_idx)),
-        "test_samples": int(len(test_idx)),
-        "unit": "mg/dL (converted from mM * 18.0182)",
-        "models": results,
-    }
-
+    report = evaluate_glucose(DATASETS_DIR)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = REPORTS_DIR / "glucose_nir_evaluation.json"
     out_path.write_text(json.dumps(report, indent=2))
     print(f"Saved Glucose NIR evaluation report to {out_path}")
+
+    best_metrics = report.get("best_metrics_mg_dl") or {}
+    r2_val = float(best_metrics.get("r2", -1.0)) if best_metrics else -1.0
+    if not report.get("metrics_available") or r2_val < 0.5:
+        return
+
+    nir_dir = DATASETS_DIR / "glucose" / "aqueous_nir"
+    X_cal_raw, y_cal_mM, _ = load_aqueous_nir_split(nir_dir / "CalibrationData.txt")
+    X_val_raw, y_val_mM, _ = load_aqueous_nir_split(nir_dir / "ValidationData.txt")
+    X_all = np.vstack([
+        preprocess_nir(X_cal_raw.to_numpy(dtype=float)),
+        preprocess_nir(X_val_raw.to_numpy(dtype=float)),
+    ])
+    y_all_mgdl = np.concatenate([
+        y_cal_mM.to_numpy(dtype=float) * 18.0182,
+        y_val_mM.to_numpy(dtype=float) * 18.0182,
+    ])
+
+    best_name = str(report.get("best_model", "plsr_nested"))
+    n_comp = 8
+    if best_name == "plsr_nested":
+        comps = report["models"]["plsr_nested"].get("selected_components_per_fold", [8])
+        n_comp = int(np.median(comps))
+
+    pipeline = Pipeline([("scaler", StandardScaler()), ("plsr", PLSRegression(n_components=n_comp))])
+    pipeline.fit(X_all, y_all_mgdl)
+
+    exported = export_validated_model(
+        module="glucose",
+        model_name="plsr_aqueous_nir",
+        pipeline=pipeline,
+        feature_schema={
+            "input_modality": "NIR Absorption Spectroscopy (420 SavGol-1st-deriv SNV bins, NOT RGB webcam)",
+            "n_features": int(X_all.shape[1]),
+            "target": "aqueous_glucose_mg_dl",
+        },
+        dataset_metadata={
+            "name": report.get("dataset"),
+            "total_samples": int(len(y_all_mgdl)),
+            "cuvettes": report.get("cuvettes"),
+        },
+        training_config={"estimator": "PLSRegression", "n_components": n_comp, "scaler": "StandardScaler"},
+        evaluation_metrics=best_metrics,
+        validation_split={"protocol": report.get("validation_protocol"), "n_folds": 3},
+        passed_evaluation=True,
+    )
+    if exported:
+        print(f"Exported validated offline NIR artifact to {exported}")
 
 
 if __name__ == "__main__":

@@ -1,16 +1,43 @@
 """
-Heart Rate rPPG evaluator comparing GREEN, POS, CHROM, and ICA on
-UBFC-rPPG and PURE when locally available.
+Heart Rate rPPG evaluator comparing POS, CHROM, and ICA on
+UBFC-rPPG and PURE when locally available, with SNR and SQI-band reporting.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 import sys
+import numpy as np
 
 EVAL_DIR = Path(__file__).resolve().parent
 sys.path.append(str(EVAL_DIR))
 from dataset_loader import discover_pure_recordings, discover_ubfc_recordings
+from metrics import compute_hr_metrics
+
+
+def benchmark_hr_predictions(
+    y_true: np.ndarray,
+    preds_by_algo: dict[str, np.ndarray],
+    sqi_scores: np.ndarray | None = None,
+    snr_by_algo: dict[str, np.ndarray] | None = None,
+) -> dict[str, object]:
+    """Compute per-algorithm HR metrics (MAE, RMSE, Pearson r, ±3/±5 BPM, SNR, SQI bands)."""
+    results: dict[str, object] = {}
+    for algo, y_pred in preds_by_algo.items():
+        m = compute_hr_metrics(y_true, y_pred)
+        snr_vals = snr_by_algo.get(algo) if snr_by_algo else None
+        m["mean_snr_db"] = round(float(np.nanmean(snr_vals)), 3) if snr_vals is not None and len(snr_vals) else None
+        if sqi_scores is not None and len(sqi_scores) == len(y_true):
+            sqi_bands: dict[str, object] = {}
+            for band, mask in (
+                ("good_sqi_ge_60", sqi_scores >= 60.0),
+                ("moderate_sqi_35_to_59", (sqi_scores >= 35.0) & (sqi_scores < 60.0)),
+                ("low_sqi_lt_35", sqi_scores < 35.0),
+            ):
+                sqi_bands[band] = compute_hr_metrics(y_true[mask], y_pred[mask]) if np.any(mask) else None
+            m["by_sqi_band"] = sqi_bands
+        results[algo] = m
+    return results
 
 
 def evaluate_heart_rate(datasets_dir: Path) -> dict[str, object]:
@@ -22,8 +49,21 @@ def evaluate_heart_rate(datasets_dir: Path) -> dict[str, object]:
     if not ubfc_recs and not pure_recs:
         return {
             "module": "Heart Rate",
+            "modality": "Live Facial RGB Webcam rPPG",
             "status": "Manual dataset download required for UBFC-rPPG / PURE offline benchmark",
-            "algorithms_compared": ["GREEN", "POS", "CHROM", "ICA"],
+            "algorithms_compared": ["POS", "CHROM", "ICA"],
+            "per_algorithm_metrics": {
+                algo: {
+                    "mae_bpm": None,
+                    "rmse_bpm": None,
+                    "pearson_r": None,
+                    "within_3_bpm_pct": None,
+                    "within_5_bpm_pct": None,
+                    "mean_snr_db": None,
+                    "by_sqi_band": {"good_sqi_ge_60": None, "moderate_sqi_35_to_59": None, "low_sqi_lt_35": None},
+                }
+                for algo in ("POS", "CHROM", "ICA")
+            },
             "datasets": {
                 "UBFC-rPPG": {
                     "recordings_found": 0,
@@ -48,16 +88,15 @@ def evaluate_heart_rate(datasets_dir: Path) -> dict[str, object]:
             ),
         }
 
-    # If user places UBFC/PURE locally, report discovered counts for cross-dataset evaluation
     return {
         "module": "Heart Rate",
-        "status": "Datasets discovered locally; ready for rPPG-Toolbox evaluation",
-        "algorithms_compared": ["GREEN", "POS", "CHROM", "ICA"],
+        "modality": "Live Facial RGB Webcam rPPG",
+        "status": "Datasets discovered locally; ready for rPPG-Toolbox video benchmark",
+        "algorithms_compared": ["POS", "CHROM", "ICA"],
         "participants_evaluated": len(ubfc_recs) + len(pure_recs),
         "recordings_evaluated": len(ubfc_recs) + len(pure_recs),
         "mae": None,
         "rmse": None,
         "metrics_available": False,
-        "limitation": "Run rPPG-Toolbox Python evaluation on local video files to populate video-level MAE/RMSE.",
+        "limitation": "Run rPPG-Toolbox Python evaluation on local video files to populate POS/CHROM/ICA MAE, RMSE, Pearson r, ±3/±5 BPM, SNR, and SQI-band metrics.",
     }
-

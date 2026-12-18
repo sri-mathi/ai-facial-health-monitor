@@ -29,3 +29,14 @@ def load_aqueous_nir_split(path: Path) -> tuple[pd.DataFrame, pd.Series, pd.Seri
     cuvette = df.iloc[:, 6]
     spectra = df.iloc[:, 9:].astype(float)
     return spectra, y_mM, cuvette
+
+
+def load_aqueous_nir_with_metadata(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    if not path.exists():
+        raise FileNotFoundError(f"NIR file not found: {path}")
+    df = pd.read_csv(path, sep="\t", header=0, encoding="utf-16")
+    df = df.dropna(axis=1, how="all").dropna(axis=0, how="any")
+    meta = df.iloc[:, :9].copy()
+    meta.columns = [str(c).strip() for c in meta.columns]
+    spectra = df.iloc[:, 9:].astype(float)
+    return spectra, meta

@@ -37,9 +37,13 @@ def compute_hr_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, floa
 
 
 def compute_regression_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
+    abs_err = np.abs(y_pred - y_true)
     return {
         "mae": round(float(mean_absolute_error(y_true, y_pred)), 3),
         "rmse": round(float(np.sqrt(mean_squared_error(y_true, y_pred))), 3),
         "r2": round(float(r2_score(y_true, y_pred)), 4),
+        "median_ae": round(float(np.median(abs_err)), 3),
+        "p90_ae": round(float(np.percentile(abs_err, 90)), 3),
+        "p95_ae": round(float(np.percentile(abs_err, 95)), 3),
     }
 

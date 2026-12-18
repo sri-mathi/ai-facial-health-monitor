@@ -20,8 +20,8 @@ export default function ResearchComparisonPage() {
   const dbpModels = bpReport.targets.dbp;
   const glucoseModels = glucoseReport.models;
 
-  const rfBaPoints = sbpModels.random_forest.bland_altman_points;
-  const plsrGlucosePoints = glucoseModels.plsr.pred_vs_actual;
+  const glucosePlotPoints = glucoseModels.svr_rbf.pred_vs_actual_sample;
+  const bpFeatureSets = bpReport.feature_set_comparison.sbp;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
@@ -56,8 +56,8 @@ export default function ResearchComparisonPage() {
             <Badge variant="experimental">Offline Contact PPG</Badge>
             <p className="font-medium text-white pt-1">PhysioNet PTT-PPG (BP)</p>
             <p className="text-slate-400">
-              500 Hz fingertip PPG across {bpReport.unique_subjects} subjects (
-              {bpReport.total_windows} windows). Not transferable to webcam rPPG.
+              500 Hz fingertip PPG + ECG across {bpReport.unique_subjects} subjects
+              (5-fold GroupKFold). Not transferable to webcam rPPG.
             </p>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-1.5">
@@ -79,9 +79,7 @@ export default function ResearchComparisonPage() {
               Blood Pressure — {bpReport.dataset}
             </h2>
             <p className="text-xs text-slate-400">
-              {bpReport.modality} • Train subjects:{" "}
-              {bpReport.train_subjects.length} | Held-out test subjects:{" "}
-              {bpReport.test_subjects.join(", ")}
+              {bpReport.modality} • {bpReport.evaluation_unit}
             </p>
           </div>
           <Badge variant="unavailable">Offline PPG Benchmark Only</Badge>
@@ -106,7 +104,7 @@ export default function ResearchComparisonPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/70 font-mono">
-                  {(["random_forest", "svr_rbf", "gradient_boosting"] as const).map((m) => (
+                  {(["baseline_mean", "ridge", "svr_rbf", "random_forest"] as const).map((m) => (
                     <tr key={`sbp-${m}`}>
                       <td className="py-2 pr-3 font-sans text-cyan-300">
                         SBP • {m}
@@ -120,7 +118,7 @@ export default function ResearchComparisonPage() {
                       </td>
                     </tr>
                   ))}
-                  {(["random_forest", "svr_rbf", "gradient_boosting"] as const).map((m) => (
+                  {(["baseline_mean", "ridge", "svr_rbf", "random_forest"] as const).map((m) => (
                     <tr key={`dbp-${m}`}>
                       <td className="py-2 pr-3 font-sans text-blue-300">
                         DBP • {m}
@@ -137,10 +135,7 @@ export default function ResearchComparisonPage() {
                 </tbody>
               </table>
               <p className="mt-3 text-[11px] text-amber-300/90">
-                Note: Negative R² on held-out subjects demonstrates that
-                uncalibrated single-site PPG morphology alone does not generalize
-                across subjects without calibration or PTT—confirming why webcam
-                SBP/DBP remains disabled.
+                {bpReport.diagnosis}
               </p>
             </CardContent>
           </Card>
@@ -148,45 +143,33 @@ export default function ResearchComparisonPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-sm">
-                Bland–Altman Plot (SBP • Random Forest)
+                SBP Feature-Set Comparison (5-Fold GroupKFold)
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="h-60 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <ScatterChart>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
-                    <XAxis
-                      type="number"
-                      dataKey="mean"
-                      name="Mean (mmHg)"
-                      stroke="#64748b"
-                      fontSize={10}
-                    />
-                    <YAxis
-                      type="number"
-                      dataKey="diff"
-                      name="Error (mmHg)"
-                      stroke="#64748b"
-                      fontSize={10}
-                    />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#0a1226",
-                        borderColor: "rgba(34,211,238,0.3)",
-                        borderRadius: "10px",
-                        fontSize: "11px",
-                      }}
-                    />
-                    <ReferenceLine y={0} stroke="#64748b" strokeDasharray="3 3" />
-                    <Scatter
-                      name="Test Windows"
-                      data={rfBaPoints}
-                      fill="#22d3ee"
-                    />
-                  </ScatterChart>
-                </ResponsiveContainer>
-              </div>
+            <CardContent className="overflow-x-auto space-y-3">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400">
+                    <th className="py-2 pr-3">Feature Set (Ridge)</th>
+                    <th className="py-2 pr-3">MAE</th>
+                    <th className="py-2 pr-3">RMSE</th>
+                    <th className="py-2">R²</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/70 font-mono">
+                  {(["demographic_only", "physiological_plus_pat", "combined_physio_demo"] as const).map((fs) => (
+                    <tr key={fs}>
+                      <td className="py-2 pr-3 font-sans text-cyan-300">{fs}</td>
+                      <td className="py-2 pr-3">{bpFeatureSets[fs].ridge.mae}</td>
+                      <td className="py-2 pr-3">{bpFeatureSets[fs].ridge.rmse}</td>
+                      <td className="py-2">{bpFeatureSets[fs].ridge.r2}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="text-[11px] text-slate-400">
+                ECG-to-PPG PAT median: {bpReport.mean_pat_ms_summary.median} ms (range {bpReport.mean_pat_ms_summary.min}–{bpReport.mean_pat_ms_summary.max} ms).
+              </p>
             </CardContent>
           </Card>
         </div>
@@ -211,7 +194,7 @@ export default function ResearchComparisonPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-sm">
-                NIR Spectroscopy Regression Metrics ({glucoseReport.unit})
+                NIR Spectroscopy Regression Metrics (mg/dL, Leave-One-Cuvette-Out CV)
               </CardTitle>
             </CardHeader>
             <CardContent className="overflow-x-auto">
@@ -225,14 +208,14 @@ export default function ResearchComparisonPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/70 font-mono">
-                  {(["plsr", "svr_rbf", "random_forest"] as const).map((m) => (
+                  {(["plsr_nested", "plsr_8", "ridge", "svr_rbf", "random_forest"] as const).map((m) => (
                     <tr key={m}>
                       <td className="py-2.5 pr-3 font-sans text-amber-300">
                         {m}
                       </td>
-                      <td className="py-2.5 pr-3">{glucoseModels[m].mae_mg_dl}</td>
-                      <td className="py-2.5 pr-3">{glucoseModels[m].rmse_mg_dl}</td>
-                      <td className="py-2.5">{glucoseModels[m].r2}</td>
+                      <td className="py-2.5 pr-3">{glucoseModels[m].metrics_mg_dl.mae}</td>
+                      <td className="py-2.5 pr-3">{glucoseModels[m].metrics_mg_dl.rmse}</td>
+                      <td className="py-2.5">{glucoseModels[m].metrics_mg_dl.r2}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -275,7 +258,7 @@ export default function ResearchComparisonPage() {
                     />
                     <Scatter
                       name="NIR Test Samples"
-                      data={plsrGlucosePoints}
+                      data={glucosePlotPoints}
                       fill="#fbbf24"
                     />
                   </ScatterChart>
